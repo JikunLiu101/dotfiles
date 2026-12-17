@@ -2,9 +2,9 @@
 # Set up this machine from the repo.
 #   ./install.sh           show what would change
 #   ./install.sh --apply   do it
-# Links ~/.zshrc to zsh/zshrc (backing up a real file first), creates
-# ~/.zshrc.local from the example if missing, installs the Brewfile, and
-# sets git to show diffs with delta.
+# Clones oh-my-zsh if missing, links ~/.zshrc to zsh/zshrc (backing up a
+# real file first), creates ~/.zshrc.local from the example if missing,
+# installs the Brewfile, and sets git to show diffs with delta.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")" && pwd -P)"
@@ -19,6 +19,14 @@ run() {
   echo "+ $*"
   if (( APPLY )); then "$@"; fi
 }
+
+# oh-my-zsh first, so a failed clone stops before ~/.zshrc changes.
+# Cloned directly: its installer would replace the ~/.zshrc symlink.
+if [[ -d ~/.oh-my-zsh ]]; then
+  echo "ok: ~/.oh-my-zsh exists"
+else
+  run git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
+fi
 
 if [[ -L ~/.zshrc && $(readlink ~/.zshrc) == "$REPO/zsh/zshrc" ]]; then
   echo "ok: ~/.zshrc already links to the repo"

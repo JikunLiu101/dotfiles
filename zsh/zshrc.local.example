@@ -1,7 +1,9 @@
 # Machine- and company-specific zsh settings. Copy to ~/.zshrc.local and edit.
-# Not in git. ~/.zshrc loads it after Homebrew and completions are set up and before
-# its own aliases and plugins, so use it for PATH and environment variables; aliases
-# defined here may be overridden, and fpath changes here come too late for compinit.
+# Not in git. ~/.zshrc loads it after Homebrew and fpath are set up and before
+# oh-my-zsh, so use it for PATH, fpath and environment variables; aliases defined
+# here may be overridden by oh-my-zsh plugins and zsh/custom. compinit has not run
+# yet, so don't set up completion here (compdef/complete fail, and some scripts run
+# their own compinit); use an oh-my-zsh plugin instead, e.g. gcloud.
 
 # Extra PATH entries
 # export PATH="/opt/homebrew/opt/mysql@8.4/bin:$PATH"
