@@ -39,7 +39,7 @@ zsh 配置提供：
 - 激活 venv 时显示 Python 图标和 venv 的名字，比如 `.venv`。离开 venv 所属的项目后，`.venv`、`venv` 这类通用名字前面会加上项目目录名，比如 `my-project/.venv`，忘了 deactivate 也能看出来。提示符上方不再多出一行 `(.venv)`。
 - 第一行超过终端宽度时逐步缩短，直到放得下：路径中间的目录缩成首字母（`~/A/project`），去掉用户名（SSH 时保留），路径只留最后一级，截短分支名（`ci/pr-chec…`）。venv、kube、AWS、后台任务这些环境标记不会被截掉。改变窗口大小后，下一个提示符才会重新计算。
 - kube context 和 AWS profile 名字里带 prod 或 external 显示红色，带 uat 显示黄色，其他显示绿色。
-- 右侧显示时间。命令超过 3 秒时，在它的输出下面打一行暗色的耗时，比如 `⏱ 5s`。
+- 右侧显示时间。命令超过 3 秒时，在它的输出下面打一行暗色的耗时，前面是 Nerd Fonts 的计时器图标，比如 `<计时器图标> 5s`。
 - 输入时语法高亮，自动补全建议显示为暗灰色。
 - `ll`、`la`、`lt` 用 eza，`cat` 和 `man` 用 bat，`git diff` 用 delta。
 - jenv 按需加载，开终端更快。

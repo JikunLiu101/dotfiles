@@ -8,6 +8,7 @@ _pi_py=$'\ue73c'         # nf-dev-python
 _pi_k8s=$'\U000f10fe'    # nf-md-kubernetes
 _pi_aws=$'\ue7ad'        # nf-dev-aws
 _pi_jobs=$'\uf085'       # nf-fa-gears
+_pi_time=$'\U000f051b'   # nf-md-timer_outline
 
 # Git: branch, plus yellow ● for unstaged and green + for staged changes
 autoload -Uz vcs_info add-zsh-hook
@@ -92,7 +93,7 @@ _prompt_env() {
   _prompt_env_info=$env_info
 }
 
-# When a command takes 3s or more, print a dim "⏱ 5s" line right after its output,
+# When a command takes 3s or more, print a dim "<timer icon> 5s" line right after its output,
 # so the time sits with the command it belongs to.
 zmodload zsh/datetime
 _cmd_start=
@@ -109,7 +110,7 @@ _prompt_precmd() {
     local -i secs=$(( elapsed + 0.5 ))   # round, not truncate
     local took="${secs}s"
     (( secs >= 60 )) && took="$((secs / 60))m$((secs % 60))s"
-    print -P "%F{8}⏱ $took%f"
+    print -P "%F{8}$_pi_time $took%f"
   fi
 }
 add-zsh-hook preexec _prompt_preexec
