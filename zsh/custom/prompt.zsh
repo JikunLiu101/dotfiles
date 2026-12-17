@@ -70,7 +70,9 @@ _prompt_env() {
     if [[ $venv == (.venv|venv|env|.env) && $PWD/ != ${VIRTUAL_ENV:h}/* ]]; then
       venv=${VIRTUAL_ENV:h:t}/$venv
     fi
-    env_info+=" %F{blue}$_pi_py ${venv//\%/%%}%f"
+    # Orange #e8590c: blue is the path, red/yellow/green mean environment levels.
+    # Redder than 256-color orange, which is close to Catppuccin Latte's amber yellow.
+    env_info+=" %F{#e8590c}$_pi_py ${venv//\%/%%}%f"
   fi
   if [[ -r $cfg ]]; then
     zmodload -F zsh/stat b:zstat 2>/dev/null
