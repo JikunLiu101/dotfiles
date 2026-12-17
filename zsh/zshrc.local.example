@@ -1,0 +1,16 @@
+# Machine- and company-specific zsh settings. Copy to ~/.zshrc.local and edit.
+# Not in git. ~/.zshrc loads it after Homebrew and completions are set up and before
+# its own aliases and plugins, so use it for PATH and environment variables; aliases
+# defined here may be overridden, and fpath changes here come too late for compinit.
+
+# Extra PATH entries
+# export PATH="/opt/homebrew/opt/mysql@8.4/bin:$PATH"
+
+# Company TLS inspection certificates
+# export NODE_EXTRA_CA_CERTS="$HOME/.certs/<root-ca>.pem"
+# export REQUESTS_CA_BUNDLE="$HOME/.certs/ca-bundle.pem"
+# export SSL_CERT_FILE="$HOME/.certs/ca-bundle.pem"
+# export AWS_CA_BUNDLE="$HOME/.certs/ca-bundle.pem"
+
+# Drop a common prefix from kube context names in the prompt
+# ZSH_KUBE_CTX_STRIP=<company>-eks-cluster-
