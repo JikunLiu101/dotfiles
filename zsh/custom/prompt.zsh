@@ -1,14 +1,23 @@
 # Our own prompt (ZSH_THEME is empty). No oh-my-zsh theme shows the kube context
 # and AWS profile colored by environment.
 
-# Official logos from Nerd Fonts (https://www.nerdfonts.com/cheat-sheet). Ghostty has
-# them built in; other terminals need a Nerd Font, e.g. font-symbols-only-nerd-font.
-_pi_git=$'\ue702'        # nf-dev-git
-_pi_py=$'\ue73c'         # nf-dev-python
-_pi_k8s=$'\U000f10fe'    # nf-md-kubernetes
-_pi_aws=$'\ue7ad'        # nf-dev-aws
-_pi_jobs=$'\uf085'       # nf-fa-gears
-_pi_time=$'\U000f051b'   # nf-md-timer_outline
+# Segment markers. Each ends with its separator, so "${_pi_git}main" reads "<logo> main" or "git:main".
+# Official logos from Nerd Fonts (https://www.nerdfonts.com/cheat-sheet) where the terminal
+# can show them: Ghostty has them built in; iTerm2, VS Code and IntelliJ use the
+# Symbols Nerd Font Mono font (Brewfile) as their fallback font. Other terminals, such as
+# the Claude desktop app or Apple Terminal, get text labels. Override in ~/.zshrc.local
+# with ZSH_PROMPT_NERD_FONT=1 (logos) or 0 (labels).
+if [[ ${ZSH_PROMPT_NERD_FONT:-auto} == 1 ]] || [[ ${ZSH_PROMPT_NERD_FONT:-auto} == auto &&
+      ( $TERM_PROGRAM == (ghostty|iTerm.app|vscode) || $TERMINAL_EMULATOR == JetBrains-JediTerm ) ]]; then
+  _pi_git=$'\ue702 '        # nf-dev-git
+  _pi_py=$'\ue73c '         # nf-dev-python
+  _pi_k8s=$'\U000f10fe '    # nf-md-kubernetes
+  _pi_aws=$'\ue7ad '        # nf-dev-aws
+  _pi_jobs=$'\uf085 '       # nf-fa-gears
+  _pi_time=$'\U000f051b '   # nf-md-timer_outline
+else
+  _pi_git='git:' _pi_py='py:' _pi_k8s='k8s:' _pi_aws='aws:' _pi_jobs='jobs:' _pi_time='took '
+fi
 
 # Git: branch, plus yellow ● for unstaged and green + for staged changes
 autoload -Uz vcs_info add-zsh-hook
@@ -73,7 +82,7 @@ _prompt_env() {
     fi
     # Orange #e8590c: blue is the path, red/yellow/green mean environment levels.
     # Redder than 256-color orange, which is close to Catppuccin Latte's amber yellow.
-    env_info+=" %F{#e8590c}$_pi_py ${venv//\%/%%}%f"
+    env_info+=" %F{#e8590c}${_pi_py}${venv//\%/%%}%f"
   fi
   if [[ -r $cfg ]]; then
     zmodload -F zsh/stat b:zstat 2>/dev/null
@@ -85,11 +94,11 @@ _prompt_env() {
     ctx=${_kube_ctx_cache##*/}
     ctx=${ctx#${ZSH_KUBE_CTX_STRIP:-}}
     local ns=$_kube_ns_cache
-    [[ -n $ctx ]] && env_info+=" %F{$(_env_color $ctx)}$_pi_k8s $ctx${${ns:#default}:+/$ns}%f"
+    [[ -n $ctx ]] && env_info+=" %F{$(_env_color $ctx)}${_pi_k8s}$ctx${${ns:#default}:+/$ns}%f"
   fi
-  [[ -n $AWS_PROFILE ]] && env_info+=" %F{$(_env_color $AWS_PROFILE)}$_pi_aws $AWS_PROFILE%f"
+  [[ -n $AWS_PROFILE ]] && env_info+=" %F{$(_env_color $AWS_PROFILE)}${_pi_aws}$AWS_PROFILE%f"
   # Background or suspended jobs (a forgotten Ctrl-Z, a port-forward left running)
-  env_info+="%(1j. %F{yellow}$_pi_jobs %j%f.)"
+  env_info+="%(1j. %F{yellow}${_pi_jobs}%j%f.)"
   _prompt_env_info=$env_info
 }
 
@@ -110,7 +119,7 @@ _prompt_precmd() {
     local -i secs=$(( elapsed + 0.5 ))   # round, not truncate
     local took="${secs}s"
     (( secs >= 60 )) && took="$((secs / 60))m$((secs % 60))s"
-    print -P "%F{8}$_pi_time $took%f"
+    print -P "%F{8}${_pi_time}$took%f"
   fi
 }
 add-zsh-hook preexec _prompt_preexec
@@ -146,7 +155,7 @@ _prompt_fit() {
          (( $#branch > keep )) && branch="${branch[1,keep]}…" ;;
     esac
     line="${user:+$user }%F{blue}%B${dir//\%/%%}%b%f"
-    [[ -n $branch ]] && line+=" %F{magenta}$_pi_git $branch%f$vcs_info_msg_1_"
+    [[ -n $branch ]] && line+=" %F{magenta}${_pi_git}$branch%f$vcs_info_msg_1_"
     line+=$_prompt_env_info
     _prompt_width $line
     over=$(( REPLY - max ))

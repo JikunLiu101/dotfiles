@@ -35,11 +35,16 @@ zsh 配置提供：
 - kube namespace 跟在 context 后面，比如 `uat/my-namespace`；namespace 是 default 或没设置时不显示。和 context 一样直接读 kubeconfig 文件，不调用 kubectl。
 - 有后台或挂起的任务时显示任务数，避免忘了 Ctrl-Z 挂起的程序或还在跑的 port-forward。
 - 通过 SSH 登录时，用户名后面显示主机名，比如 `user@host`。
-- git 分支、Python venv、kube context、AWS profile、后台任务前面是各自的官方图标（git、Python、Kubernetes、AWS 的 logo，后台任务是齿轮），来自 [Nerd Fonts](https://www.nerdfonts.com/cheat-sheet)。Ghostty 自带这些图标。其他终端要装 `Brewfile` 里的 `font-symbols-only-nerd-font`，再在终端设置里用它显示非 ASCII 字符（iTerm2：Profiles → Text → Use a different font for non-ASCII text）。没装时图标会显示成方块。
+- git 分支、Python venv、kube context、AWS profile、后台任务前面是各自的官方图标（git、Python、Kubernetes、AWS 的 logo，后台任务是齿轮），来自 [Nerd Fonts](https://www.nerdfonts.com/cheat-sheet)。
+- 只在能显示这些图标的终端里用图标：Ghostty（自带）、iTerm2、VS Code、IntelliJ。后三个要装 `Brewfile` 里的 `font-symbols-only-nerd-font`，并把它设成备用字体：
+  - iTerm2：Profiles → Text → Use a different font for non-ASCII text，选 Symbols Nerd Font Mono。
+  - VS Code：`settings.json` 里 `"terminal.integrated.fontFamily": "Menlo, 'Symbols Nerd Font Mono', monospace"`。
+  - IntelliJ：终端字体设置里的备用字体（fallback font）选 Symbols Nerd Font Mono。
+- 其他终端（Claude 桌面端、macOS 自带 Terminal 等）改用文字标签：`git:main`、`py:.venv`、`k8s:uat/ns`、`aws:profile`、`jobs:1`，耗时显示成 `took 5s`。按 `TERM_PROGRAM` 和 `TERMINAL_EMULATOR` 判断终端。判断不准时，在 `~/.zshrc.local` 里设 `ZSH_PROMPT_NERD_FONT=1`（用图标）或 `0`（用文字）。
 - 激活 venv 时显示 Python 图标和 venv 的名字，比如 `.venv`。离开 venv 所属的项目后，`.venv`、`venv` 这类通用名字前面会加上项目目录名，比如 `my-project/.venv`，忘了 deactivate 也能看出来。提示符上方不再多出一行 `(.venv)`。
 - 第一行超过终端宽度时逐步缩短，直到放得下：路径中间的目录缩成首字母（`~/A/project`），去掉用户名（SSH 时保留），路径只留最后一级，截短分支名（`ci/pr-chec…`）。venv、kube、AWS、后台任务这些环境标记不会被截掉。改变窗口大小后，下一个提示符才会重新计算。
 - kube context 和 AWS profile 名字里带 prod 或 external 显示红色，带 uat 显示黄色，其他显示绿色。
-- 右侧显示时间。命令超过 3 秒时，在它的输出下面打一行暗色的耗时，前面是 Nerd Fonts 的计时器图标，比如 `<计时器图标> 5s`。
+- 右侧显示时间。命令超过 3 秒时，在它的输出下面打一行暗色的耗时，前面是 Nerd Fonts 的计时器图标，比如 `<计时器图标> 5s`；没有图标的终端里是 `took 5s`。
 - 输入时语法高亮，自动补全建议显示为暗灰色。
 - `ll`、`la`、`lt` 用 eza，`cat` 和 `man` 用 bat，`git diff` 用 delta。
 - jenv 按需加载，开终端更快。

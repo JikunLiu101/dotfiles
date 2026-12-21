@@ -16,3 +16,6 @@
 
 # Drop a common prefix from kube context names in the prompt
 # ZSH_KUBE_CTX_STRIP=<company>-eks-cluster-
+
+# Prompt icons: 1 = Nerd Font logos, 0 = text labels (default: chosen by terminal)
+# ZSH_PROMPT_NERD_FONT=1
