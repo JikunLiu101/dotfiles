@@ -57,12 +57,12 @@ zsh 配置提供：
 ## 新电脑
 
 ```bash
-git clone <仓库地址> ~/Personal/dotfiles && cd ~/Personal/dotfiles
+git clone https://github.com/JikunLiu101/dotfiles.git ~/Personal/dotfiles && cd ~/Personal/dotfiles
 ./install.sh            # 先看会改什么
 ./install.sh --apply    # 再执行
 ```
 
-然后编辑 `~/.zshrc.local`，新开一个终端。
+然后编辑 `~/.zshrc.local`，新开一个终端。要推送改动的话，再用 `gh auth login` 登录个人 GitHub 账号 JikunLiu101（公开仓库 clone 不需要登录）。
 
 `install.sh` 会：
 
@@ -71,6 +71,7 @@ git clone <仓库地址> ~/Personal/dotfiles && cd ~/Personal/dotfiles
 3. 没有 `~/.zshrc.local` 时从模板复制一份。
 4. 用 Homebrew 装 `Brewfile` 里的工具。
 5. 在全局 git 配置里设置用 delta 显示 diff。
+6. 让这个仓库固定用个人账号 JikunLiu101 推送和拉取，不管 gh 当前激活的是哪个账号（比如工作账号）。只改这个仓库的 `.git/config`：先清空全局的 credential helper，再加一个每次向 gh 要 JikunLiu101 token 的 helper。token 不会写到磁盘上。
 
 ## 注意
 

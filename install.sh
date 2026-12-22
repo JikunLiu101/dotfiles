@@ -4,7 +4,8 @@
 #   ./install.sh --apply   do it
 # Clones oh-my-zsh if missing, links ~/.zshrc to zsh/zshrc (backing up a
 # real file first), creates ~/.zshrc.local from the example if missing,
-# installs the Brewfile, and sets git to show diffs with delta.
+# installs the Brewfile, sets git to show diffs with delta, and makes this
+# repo use the personal GitHub account.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")" && pwd -P)"
@@ -57,6 +58,20 @@ else
   run git config --global delta.navigate true
   run git config --global delta.line-numbers true
   run git config --global delta.syntax-theme TwoDark
+fi
+
+# This repo pushes and pulls as the personal GitHub account, whichever gh account
+# is active. Only this repo's .git/config changes. The helper asks gh for that
+# account's token each time and answers only "get", so no token is stored.
+# Needs a one-time `gh auth login` with that account.
+GH_USER=JikunLiu101
+HELPER='!f() { test "$1" = get || exit 0; echo username='"$GH_USER"'; echo "password=$(gh auth token --user '"$GH_USER"')"; }; f'
+if [[ $(git -C "$REPO" config --local --get-all credential.https://github.com.helper 2>/dev/null) == $'\n'"$HELPER" ]]; then
+  echo "ok: this repo uses the $GH_USER GitHub account"
+else
+  # An empty helper first clears the global ones (gh's active account) for this repo
+  run git -C "$REPO" config --local --replace-all credential.https://github.com.helper ""
+  run git -C "$REPO" config --local --add credential.https://github.com.helper "$HELPER"
 fi
 
 if (( ! APPLY )); then echo; echo "Nothing changed. Run with --apply to do it."; fi
